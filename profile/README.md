@@ -1,8 +1,8 @@
 # Mujica Studio
 
-**A pure Pion + Invar GPU Piano Studio — live concert visualizer, 88-key interactive keyboard, piano-roll editor, and cross-platform synth engine.**
+**A pure Pion + Invar GPU Piano Studio — live concert visualizer, 5-view MIDI DAW, multi-track console mixer, SoundFont2/WebMIDI synth engine, and Apple Two-Layer Liquid Glass UI.**
 
-Mujica Studio runs from one single Pion codebase across **native desktop (OpenGL / Vulkan)** and **browser (WebGL2 / WASM + Web Audio)**, built on a clean, modular multi-repository architecture with zero local path dependencies.
+Mujica Studio runs from one single Pion codebase across **native desktop (OpenGL / Vulkan)** and **browser (WebGL2 / WASM + 16-Channel GM / SoundFont2 / WebMIDI)**, built on a clean, modular multi-repository architecture with zero local path dependencies.
 
 ---
 
@@ -10,10 +10,10 @@ Mujica Studio runs from one single Pion codebase across **native desktop (OpenGL
 
 ```mermaid
 graph TD
-    mujica["mujica-studio/mujica<br/>Flagship App (Liquid Glass UI · Desktop & WebGL2/WASM)"]
-    stage["mujica-studio/stage<br/>GPU Piano Stage, 88-Key Geometry & Piano Roll"]
-    synth["mujica-studio/synth<br/>Audio Protocol & Web Audio ES Module"]
-    midi["mujica-studio/midi<br/>Pure Pion SMF Type 0/1 MIDI, Model, Editor & Playback"]
+    mujica["mujica-studio/mujica<br/>Flagship App (5-View Liquid Glass DAW · Desktop & WebGL2/WASM)"]
+    stage["mujica-studio/stage<br/>GPU Perform Stage, Tracks Timeline, Piano Roll & 88-Key Geometry"]
+    synth["mujica-studio/synth<br/>16-Ch GM Audio Worker, SoundFont2 (.sf2) & WebMIDI ES Module"]
+    midi["mujica-studio/midi<br/>Pure Pion Multi-Track SMF/JSON, Tempo Map, GM 128, Loop/Rec & WAV"]
     invar["AFK-surf/invar<br/>Pion GPU UI & Liquid Glass Toolkit"]
 
     mujica --> stage
@@ -32,10 +32,10 @@ graph TD
 
 | Repository | Release | Role | Dependencies |
 | --- | --- | --- | --- |
-| [**`mujica-studio/mujica`**](https://github.com/mujica-studio/mujica) | `v0.1.0` | Flagship **Mujica Studio** app: Apple Two-Layer Liquid Glass shell, desktop (`mujica_app`), WebGL2/WASM (`mujica_web`), and 2× Retina headless GPU screenshot regression (`mujica_shots`). | `midi`, `stage`, `synth`, `invar` |
-| [**`mujica-studio/midi`**](https://github.com/mujica-studio/midi) | `v0.1.0` | Pure Pion music kernel: SMF Type 0/1 MIDI codec, project/note/pedal data model, Undo/Redo editing ops, real-time playback scheduler, and built-in repertoire. | **Zero external dependencies** |
-| [**`mujica-studio/stage`**](https://github.com/mujica-studio/stage) | `v0.1.0` | Invar GPU canvas widgets: 88-key piano layout & hit testing, SeeMusic-inspired falling-note waterfall / aurora / sparks stage, and Piano Roll + Sustain Pedal editor. | `midi`, `invar` (`dmath`, `paint`) |
-| [**`mujica-studio/synth`**](https://github.com/mujica-studio/synth) | `v0.1.0` | Cross-platform audio & hardware MIDI bridge: Pion worker protocol (`__MUJICA_AUDIO__`) plus standalone zero-dep Web Audio ES module (`mujica_synth.mjs`). | `midi`, `invar` (`hostapi`) |
+| [**`mujica-studio/mujica`**](https://github.com/mujica-studio/mujica) | `v0.2.0` | Flagship **Mujica Studio** app: Apple Two-Layer Liquid Glass 5-view DAW (`Perform`, `Tracks`, `Roll`, `Mixer`, `Events` + `Library` & `Studio FX`), desktop (`mujica_app`), WebGL2/WASM (`mujica_web`), and 2× Retina GPU screenshot suite (`mujica_shots`). | `midi`, `stage`, `synth`, `invar` |
+| [**`mujica-studio/midi`**](https://github.com/mujica-studio/midi) | `v0.2.0` | Pure Pion music kernel: multi-track SMF Type 0/1 & `.mujica` JSON codec, regions & tempo map, 128 GM voices, CC 64 sustain, loop/metronome/live recording, Undo/Redo ops, and stereo 16-bit WAV renderer. | **Zero external dependencies** |
+| [**`mujica-studio/stage`**](https://github.com/mujica-studio/stage) | `v0.2.0` | Invar GPU visual suite: 88-key interactive keyboard, SeeMusic-style Perform Stage (16:9/9:16/WYSIWYG framing, live key trails, bloom, sparks, sustain wash), Tracks Arrangement timeline + tempo curve, and Piano Roll + velocity & sustain lanes. | `midi`, `invar` (`dmath`, `paint`) |
+| [**`mujica-studio/synth`**](https://github.com/mujica-studio/synth) | `v0.2.0` | Cross-platform audio & hardware MIDI bridge: 16-channel GM worker protocol (`__MUJICA_AUDIO__`, SMF/WAV export, settings persistence) plus zero-dep browser SoundFont2 (`.sf2`) & WebMIDI engine (`mujica_synth.mjs`). | `midi`, `invar` (`hostapi`) |
 
 ---
 
