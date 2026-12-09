@@ -10,7 +10,7 @@
 
 **A high-density Pion + Invar Slate Dark Digital Audio Workstation (DAW) powered by an out-of-process Rust audio, SoundFont2, hardware MIDI, and VST3/VST2 plugin engine.**
 
-**[Launch Live Web DAW (GitHub Pages)](https://mujica-studio.github.io/mujica/)**
+**[Launch Live Web DAW (mujica.studio)](https://mujica.studio/)** · **[Published Gallery](https://mujica.studio/gallery)**
 
 Mujica Studio pairs a crisp, Logic Pro–inspired GPU DAW interface written in **Pion + Invar** with a real-time **Rust** audio & VST plugin daemon (`mujica-engine` + `mujica-vst-host`), while also compiling to **WebGL2 / WASM** with a zero-dependency Signal `A320U.sf2` SoundFont2 / Web Audio / WebMIDI preview engine.
 
